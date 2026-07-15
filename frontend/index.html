@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ChainTrack — A blockchain-powered supply chain tracker built on Polygon. Track products from origin to destination with full transparency and immutable history." />
+    <title>ChainTrack — Blockchain Supply Chain Tracker on Polygon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛓️</text></svg>" />
+  </head>
+  <body>
+    <!-- ─── BACKGROUND EFFECTS ─── -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--1"></div>
+    <div class="bg-glow bg-glow--2"></div>
+    <div class="bg-glow bg-glow--3"></div>
+
+    <!-- ─── HEADER ─── -->
+    <header id="app-header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">⛓️</span>
+          <h1>Chain<span class="logo-accent">Track</span></h1>
+        </div>
+        <p class="tagline">Supply Chain Tracker on Polygon</p>
+      </div>
+      <div class="header-right">
+        <div id="network-badge" class="network-badge hidden">
+          <span class="network-dot"></span>
+          <span id="network-name">Polygon Amoy</span>
+        </div>
+        <button id="connect-wallet-btn" class="btn btn-primary btn-glow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          <span id="wallet-text">Connect Wallet</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <main id="app-main">
+
+      <!-- ─── STATS SECTION ─── -->
+      <section id="stats-section" class="stats-grid">
+        <div class="stat-card" data-stat="total">
+          <div class="stat-icon stat-icon--total">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-total">0</span>
+            <span class="stat-label">Total Products</span>
+          </div>
+        </div>
+        <div class="stat-card" data-stat="created">
+          <div class="stat-icon stat-icon--created">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-created">0</span>
+            <span class="stat-label">Created</span>
+          </div>
+        </div>
+        <div class="stat-card" data-stat="transit">
+          <div class="stat-icon stat-icon--transit">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11"/><path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><path d="M15 18H9"/><circle cx="17" cy="18" r="2"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-transit">0</span>
+            <span class="stat-label">In Transit</span>
+          </div>
+        </div>
+        <div class="stat-card" data-stat="delivered">
+          <div class="stat-icon stat-icon--delivered">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-delivered">0</span>
+            <span class="stat-label">Delivered</span>
+          </div>
+        </div>
+        <div class="stat-card" data-stat="verified">
+          <div class="stat-icon stat-icon--verified">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-verified">0</span>
+            <span class="stat-label">Verified</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── CREATE PRODUCT ─── -->
+      <section id="create-section" class="glass-card section-card">
+        <div class="section-header">
+          <h2>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            Register New Product
+          </h2>
+          <p class="section-subtitle">Add a product to the Polygon blockchain for immutable supply chain tracking</p>
+        </div>
+        <form id="create-form" class="create-form">
+          <div class="form-group">
+            <label for="product-name">Product Name</label>
+            <input type="text" id="product-name" placeholder="e.g. Organic Coffee Beans" required />
+          </div>
+          <div class="form-group">
+            <label for="product-origin">Origin / Manufacturer</label>
+            <input type="text" id="product-origin" placeholder="e.g. Farm in Coorg, Karnataka" required />
+          </div>
+          <button type="submit" id="create-btn" class="btn btn-primary btn-glow btn-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            Register on Blockchain
+          </button>
+        </form>
+      </section>
+
+      <!-- ─── PRODUCTS GRID ─── -->
+      <section id="products-section">
+        <div class="section-header">
+          <h2>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Products on Chain
+          </h2>
+          <button id="refresh-btn" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="products-grid" class="products-grid">
+          <!-- Product cards rendered here -->
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon">📦</div>
+            <h3>No Products Yet</h3>
+            <p>Connect your wallet and register your first product to start tracking it on the Polygon blockchain.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ─── PRODUCT DETAIL MODAL ─── -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal glass-card" id="product-modal">
+        <button id="modal-close" class="modal-close">&times;</button>
+        <div id="modal-content">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TOAST CONTAINER ─── -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
